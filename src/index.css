@@ -1066,6 +1066,11 @@ html {
   border: 2px solid white;
 }
 
+.dark .contact-gallery img,
+.dark .contact-featured-photo {
+  border-color: #163450;
+}
+
 .contact-gallery img {
   position: absolute;
   width: min(70%, 20rem);
