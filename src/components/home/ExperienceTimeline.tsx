@@ -53,6 +53,7 @@ export default function ExperienceTimeline() {
                 tabIndex={index === selectedIndex ? 0 : -1}
                 type="button"
               >
+                {index === selectedIndex && <motion.span className="experience-selection" layoutId="experience-selection" transition={reduceMotion ? { duration: 0 } : { type: "spring", bounce: 0, duration: 0.35 }} aria-hidden="true" />}
                 <span className="experience-entry-index" aria-hidden="true">
                   {String(index + 1).padStart(2, "0")}
                 </span>

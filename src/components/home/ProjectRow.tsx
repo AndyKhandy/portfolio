@@ -142,7 +142,7 @@ export function ProjectRow({ project, index }: ProjectProps) {
       </div>
       <div className="mt-5">
         <button className="button-primary" type="button" onClick={() => setDialogOpen(true)}>
-          More Info!
+          View details
         </button>
       </div>
     </motion.div>

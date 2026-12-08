@@ -8,19 +8,25 @@ const links = ["About", "Experience", "Projects", "Skills", "Contact"];
 
 export default function Navbar() {
   const [open, setOpen] = useState(false);
+  const [activeSection, setActiveSection] = useState("");
   const { pathname } = useLocation();
   const reduceMotion = useReducedMotion();
   const [showNavbar, setShowNavbar] = useState(pathname !== "/");
 
   useEffect(() => {
-    if (pathname !== "/") {
-      setShowNavbar(true);
-      return;
-    }
-
     const updateVisibility = () => {
       const about = document.getElementById("about");
-      setShowNavbar(Boolean(about && window.scrollY >= about.offsetTop - 500));
+      const pastHero =
+        pathname !== "/" || Boolean(about && window.scrollY >= about.offsetTop);
+      setShowNavbar(pastHero);
+      const current = [...links].reverse().find((name) => {
+        const section = document.getElementById(name.toLowerCase());
+        return (
+          section &&
+          section.getBoundingClientRect().top <= window.innerHeight * 0.35
+        );
+      });
+      setActiveSection(current ?? "");
     };
 
     const frame = requestAnimationFrame(updateVisibility);
@@ -39,21 +45,23 @@ export default function Navbar() {
 
   return (
     <motion.header
-      className="fixed inset-x-0 top-0 z-50 border-b border-[var(--line)] bg-[color:var(--surface)/.86] backdrop-blur-xl"
+      className="navigator-header"
       initial={reduceMotion ? false : { opacity: 0, y: -16 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: reduceMotion ? 0 : 0.28, ease: "easeOut" }}
     >
-      <nav
-        className="page-shell flex h-16 items-center justify-between"
-        aria-label="Main navigation"
-      >
+      <nav className="navigator-bar" aria-label="Main navigation">
         <Link to="/" className="text-base font-bold tracking-tight">
           Andy Ta
         </Link>
         <div className="hidden items-center gap-6 md:flex">
           {links.map((name) => (
-            <a className="nav-link" key={name} href={href(name)}>
+            <a
+              className="nav-link"
+              key={name}
+              href={href(name)}
+              aria-current={activeSection === name ? "location" : undefined}
+            >
               {name}
             </a>
           ))}
@@ -81,13 +89,10 @@ export default function Navbar() {
         </div>
       </nav>
       {open && (
-        <div
-          id="mobile-nav"
-          className="border-t border-[var(--line)] bg-[var(--surface)] px-5 py-4 md:hidden"
-        >
+        <div id="mobile-nav" className="navigator-mobile md:hidden">
           {links.map((name) => (
             <a
-              className="block py-3 font-semibold"
+              className="navigator-mobile-link"
               key={name}
               href={href(name)}
               onClick={() => setOpen(false)}

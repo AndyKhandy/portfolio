@@ -177,13 +177,9 @@ export default function Hero() {
         initial={playIntro ? { opacity: 0, y: 8 } : false}
         transition={{ delay: 1.72, duration: 0.24, ease: "easeOut" }}
       >
-        <motion.span
-          aria-hidden="true"
-          animate={reduceMotion ? {} : { y: [0, 6, 0] }}
-          transition={{ duration: 1.1, repeat: Infinity, ease: "easeInOut" }}
-        >
+        <span aria-hidden="true">
           <ChevronsDown size={40} />
-        </motion.span>
+        </span>
       </motion.a>
     </section>
   );
