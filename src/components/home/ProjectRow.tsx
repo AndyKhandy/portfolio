@@ -1,6 +1,6 @@
 import { motion, useReducedMotion } from "framer-motion";
 import { Code2, ExternalLink, ArrowLeft, ArrowRight } from "lucide-react";
-import { Link } from "react-router-dom";
+import DetailDialog from "../ui/DetailDialog";
 import { Project } from "../../data/projects";
 import ProjectMedia from "./ProjectMedia";
 import { useEffect, useState } from "react";
@@ -12,6 +12,7 @@ interface ProjectProps {
 
 export function ProjectRow({ project, index }: ProjectProps) {
   const reduceMotion = useReducedMotion();
+  const [dialogOpen, setDialogOpen] = useState(false);
   const [isMobile, setIsMobile] = useState(
     () => window.matchMedia("(max-width: 767px)").matches,
   );
@@ -140,9 +141,9 @@ export function ProjectRow({ project, index }: ProjectProps) {
         )}
       </div>
       <div className="mt-5">
-        <Link className="button-primary" to={`/projects/${project.slug}`}>
+        <button className="button-primary" type="button" onClick={() => setDialogOpen(true)}>
           More Info!
-        </Link>
+        </button>
       </div>
     </motion.div>
   );
@@ -162,6 +163,7 @@ export function ProjectRow({ project, index }: ProjectProps) {
           {projectMedia}
         </>
       )}
+      {dialogOpen && <DetailDialog kind="project" slug={project.slug} title={project.title} onClose={() => setDialogOpen(false)} />}
     </article>
   );
 }

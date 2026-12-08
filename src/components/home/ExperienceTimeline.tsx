@@ -1,11 +1,12 @@
 import { useRef, useState, type KeyboardEvent } from "react";
 import { ArrowUpRight, ChevronRight } from "lucide-react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
-import { Link } from "react-router-dom";
+import DetailDialog from "../ui/DetailDialog";
 import { experiences } from "../../data/experiences";
 import OceanDecor from "../ui/OceanDecor";
 import SectionHeading from "../ui/SectionHeading";
 export default function ExperienceTimeline() {
+  const [dialogOpen, setDialogOpen] = useState(false);
   const [selectedIndex, setSelectedIndex] = useState(0);
   const reduceMotion = useReducedMotion();
   const tabRefs = useRef<(HTMLButtonElement | null)[]>([]);
@@ -85,15 +86,17 @@ export default function ExperienceTimeline() {
                   {selectedExperience.description}
                 </p>
               )}
-              <Link
+              <button
                 className="experience-link"
-                to={`/experience/${selectedExperience.slug}`}
+                type="button"
+                onClick={() => setDialogOpen(true)}
               >
                 More context <ArrowUpRight size={15} />
-              </Link>
+              </button>
             </motion.article>
           </AnimatePresence>
         </div>
+        {dialogOpen && <DetailDialog kind="experience" slug={selectedExperience.slug} title={selectedExperience.organization} onClose={() => setDialogOpen(false)} />}
       </div>
     </section>
   );

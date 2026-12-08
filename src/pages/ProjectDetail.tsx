@@ -23,20 +23,21 @@ const updateStyles: Record<UpdateType, string> = {
     "border-violet-900 bg-violet-700 text-white",
 };
 
-export default function ProjectDetail() {
-  const { slug } = useParams();
+export default function ProjectDetail({ detailSlug }: { detailSlug?: string }) {
+  const { slug: routeSlug } = useParams();
+  const slug = detailSlug ?? routeSlug;
   const project = projects.find((item) => item.slug === slug);
   if (!project) return <Navigate to="/not-found" replace />;
 
   return (
-    <main className="page-shell py-24 sm:py-32">
-      <Link
+    <div className={detailSlug ? "detail-dialog-content" : "page-shell py-24 sm:py-32"}>
+      {!detailSlug && <Link
         className="inline-flex items-center gap-2 text-sm font-semibold text-[var(--accent)] hover:underline"
         to="/#projects"
       >
         <ArrowLeft size={16} /> All projects
-      </Link>
-      <article className="mt-10 max-w-3xl">
+      </Link>}
+      <article className={detailSlug ? "max-w-3xl" : "mt-10 max-w-3xl"}>
         <h1 className="text-4xl font-bold tracking-tight sm:text-6xl">
           {project.title}
         </h1>
@@ -87,7 +88,7 @@ export default function ProjectDetail() {
           </div>
         )}
       </article>
-    </main>
+    </div>
   );
 }
 
