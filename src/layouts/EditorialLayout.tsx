@@ -15,6 +15,7 @@ export default function EditorialLayout() {
           <Link
             className={
               location.pathname === "/work" ||
+              location.pathname.startsWith("/projects/") ||
               location.pathname.startsWith("/events/")
                 ? "active"
                 : undefined
@@ -22,6 +23,7 @@ export default function EditorialLayout() {
             to="/work"
             aria-current={
               location.pathname === "/work" ||
+              location.pathname.startsWith("/projects/") ||
               location.pathname.startsWith("/events/")
                 ? "page"
                 : undefined
