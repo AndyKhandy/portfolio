@@ -57,7 +57,7 @@ export const experiences: Experience[] = [
     slug: "scope-lab-reu",
     organization: "Computing Research Association",
     role: "Undergraduate Researcher",
-    dates: "Feburary 2026 - September 2026",
+    dates: "February 2026 - September 2026",
     description:
       "Researched block-based programming interfaces for the Alloy modeling language and built prototypes to study usability and structure.",
     long_description:
