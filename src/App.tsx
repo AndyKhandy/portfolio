@@ -7,7 +7,6 @@ import EventStory from "./pages/EventStory";
 import Gallery from "./pages/Gallery";
 import { AboutAndContact, ExperienceAndSkills } from "./pages/GroupedSections";
 import ExperienceDetail from "./pages/ExperienceDetail";
-import Home from "./pages/Home";
 import NotFound from "./pages/NotFound";
 import ProjectDetail from "./pages/ProjectDetail";
 
@@ -23,7 +22,6 @@ export default function App() {
         <Route path="events/:slug" element={<EventStory />} />
       </Route>
       <Route element={<RootLayout />}>
-        <Route path="classic" element={<Home />} />
         <Route path="projects/:slug" element={<ProjectDetail />} />
         <Route path="experience/:slug" element={<ExperienceDetail />} />
         <Route path="*" element={<NotFound />} />

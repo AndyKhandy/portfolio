@@ -6,12 +6,17 @@ export default function ThemeToggle() {
   const isDark = theme === "dark";
   return (
     <button
-      className="icon-button"
+      className="theme-toggle"
+      type="button"
       onClick={toggleTheme}
       aria-label={`Switch to ${isDark ? "light" : "dark"} mode`}
       title={`Switch to ${isDark ? "light" : "dark"} mode`}
     >
-      {isDark ? <Sun size={18} /> : <Moon size={18} />}
+      <span className="theme-toggle-icon" aria-hidden="true">
+        {isDark ? <Moon size={15} /> : <Sun size={15} />}
+      </span>
+      <span>{isDark ? "Dark" : "Light"}</span>
+      <span className="theme-toggle-star" aria-hidden="true">✦</span>
     </button>
   );
 }
