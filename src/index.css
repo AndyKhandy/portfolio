@@ -1959,21 +1959,47 @@ html {
   display: flex;
   width: fit-content;
   align-items: center;
-  gap: 0.5rem;
   margin-top: 1.25rem;
   border: 1px solid var(--control-line);
   border-radius: 999px;
+  overflow: hidden;
   background: var(--surface);
   color: var(--text);
   font-size: 0.7rem;
-  padding: 0.25rem 0.4rem;
+}
+.editorial-gallery span {
+  min-width: 3.25rem;
+  font-weight: 700;
+  text-align: center;
 }
 .editorial-gallery button {
+  display: grid;
+  width: 2.5rem;
+  height: 2.5rem;
+  place-items: center;
   border: 0;
-  background: none;
-  color: inherit;
-  padding: 0.35rem;
+  background: transparent;
+  color: var(--accent);
+  font-size: 1rem;
   cursor: pointer;
+  transition:
+    background-color 150ms ease,
+    color 150ms ease;
+}
+.editorial-gallery button:hover {
+  background: var(--accent);
+  color: #fff;
+}
+.dark .editorial-gallery button:hover {
+  color: var(--surface);
+}
+.editorial-gallery button:focus-visible {
+  outline-offset: -3px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .editorial-gallery button {
+    transition: none;
+  }
 }
 .editorial-project-copy h3,
 .event-section h2 {
@@ -2008,10 +2034,41 @@ html {
   border-bottom: 1px solid var(--accent);
   padding-bottom: 0.3rem;
   font-size: 0.82rem;
+  font-weight: 700;
+  position: relative;
+  isolation: isolate;
 }
 .editorial-link span {
   margin-left: 1rem;
+  font-weight: 400;
 }
+
+.editorial-link::before,
+.event-grid a::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0 -3px -2px;
+  background: color-mix(in srgb, var(--accent) 30%, transparent);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 300ms ease;
+  pointer-events: none;
+}
+
+.editorial-link:hover::before,
+.editorial-link:focus-visible::before,
+.event-grid a:hover::before,
+.event-grid a:focus-visible::before {
+  transform: scaleX(1);
+}
+@media (prefers-reduced-motion: reduce) {
+  .editorial-link::before,
+  .event-grid a::before {
+    transition: none;
+  }
+}
+
 .event-section {
   padding-top: 6rem;
 }
