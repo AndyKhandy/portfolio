@@ -1909,7 +1909,13 @@ html {
 .editorial-sidebar a:hover {
   color: var(--text);
 }
-.editorial-sidebar nav a.active:first-letter {
+.editorial-sidebar nav a::before {
+  content: "";
+  width: 1em;
+  flex: 0 0 1em;
+}
+.editorial-sidebar nav a.active::before {
+  content: "✦";
   color: var(--accent);
 }
 .sidebar-bottom {
