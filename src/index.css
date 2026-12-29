@@ -1922,6 +1922,28 @@ html {
   color: var(--muted);
   margin-bottom: 0.4rem;
 }
+
+.sidebar-bottom a {
+  position: relative;
+}
+
+.sidebar-bottom a::before {
+  content: "";
+  display: block;
+  position: absolute;
+  height: 3px;
+  bottom: -4px;
+  width: 0%;
+  transition: 200ms ease-in;
+  background-color: var(--muted);
+}
+
+.sidebar-bottom a:hover {
+  &::before {
+    width: 100%;
+  }
+}
+
 .sidebar-bottom button {
   margin-top: 0.5rem;
 }
@@ -2426,6 +2448,339 @@ html {
 }
 .grouped-sections .section {
   padding-inline: 0;
+}
+
+/* About page */
+.about-editorial {
+  max-width: 70rem;
+  padding-bottom: 4rem;
+}
+.about-editorial h1,
+.about-editorial h2 {
+  font-family: Georgia, serif;
+  font-weight: 400;
+  letter-spacing: -0.04em;
+  line-height: 1.08;
+}
+.about-editorial h1 {
+  font-size: clamp(3rem, 6vw, 6rem);
+  margin: 1.3rem 0 2rem;
+}
+.about-editorial h2 {
+  font-size: clamp(2rem, 3.4vw, 3.25rem);
+  margin: 0.8rem 0 1.2rem;
+}
+.about-editorial p:not(.about-kicker) {
+  color: var(--muted);
+  line-height: 1.8;
+  max-width: 42rem;
+}
+.about-kicker {
+  color: var(--accent);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+.about-intro,
+.about-college {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.8fr);
+  align-items: center;
+  gap: clamp(2rem, 6vw, 6rem);
+  padding-bottom: clamp(4rem, 8vw, 7rem);
+}
+.about-intro p + p {
+  margin-top: 1rem;
+}
+.about-portrait {
+  display: block;
+  width: 100%;
+  max-height: 29rem;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+}
+.about-college,
+.about-places,
+.about-contact {
+  border-top: 1px solid var(--line);
+  padding-top: clamp(3rem, 6vw, 5rem);
+}
+.about-college-photos {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+.about-college-photos > div {
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  aspect-ratio: 4 / 5;
+  color: var(--accent);
+  background: var(--surface-alt);
+}
+.about-college-photos span {
+  font-size: 2rem;
+}
+.about-college-photos p {
+  font-size: 0.75rem;
+}
+.about-places {
+  padding-bottom: clamp(4rem, 8vw, 7rem);
+}
+.places-map {
+  margin-top: 2.5rem;
+}
+.places-map-visual {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 959 / 593;
+}
+.places-map-visual .rsm-svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.places-state {
+  fill: var(--surface);
+  stroke: var(--line);
+  stroke-width: 1;
+  outline: none;
+}
+.places-map-marker {
+  cursor: pointer;
+  color: var(--accent);
+}
+.places-marker-hit {
+  fill: transparent;
+}
+.places-marker-star {
+  fill: currentColor;
+}
+.places-map-marker:hover .places-marker-star,
+.places-map-marker[aria-pressed="true"] .places-marker-star {
+  fill: var(--accent-strong);
+}
+.places-map-marker:focus-visible .places-marker-hit {
+  stroke: var(--focus);
+  stroke-width: 2;
+}
+.places-map-popup {
+  overflow: visible;
+  pointer-events: none;
+}
+.places-map-popup-content {
+  display: grid;
+  gap: 0.3rem;
+  padding: 0.7rem 0.85rem;
+  border: 1px solid var(--line);
+  border-radius: 0.4rem;
+  color: var(--text);
+  background: var(--surface);
+  font-size: 0.8rem;
+  line-height: 1.4;
+}
+.places-map-popup-content span {
+  color: var(--muted);
+}
+.places-map-visual > img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  mix-blend-mode: multiply;
+  opacity: 0.8;
+}
+.dark .places-map-visual > img {
+  filter: invert(1);
+  mix-blend-mode: screen;
+  opacity: 0.75;
+}
+.places-marker {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  color: var(--accent);
+  background: transparent;
+  cursor: pointer;
+}
+.places-marker span {
+  font-size: 1.3rem;
+}
+.places-marker .places-tooltip {
+  position: absolute;
+  z-index: 2;
+  left: 50%;
+  bottom: calc(100% + 0.35rem);
+  transform: translateX(-50%);
+  display: grid;
+  gap: 0.25rem;
+  width: max-content;
+  max-width: min(15rem, 70vw);
+  padding: 0.7rem 0.85rem;
+  border: 1px solid var(--line);
+  border-radius: 0.4rem;
+  color: var(--text);
+  background: var(--surface);
+  text-align: left;
+  font-size: 0.78rem;
+  pointer-events: none;
+}
+.places-marker .places-tooltip span {
+  font-size: 0.75rem;
+  color: var(--muted);
+}
+.places-marker:hover,
+.places-marker[aria-pressed="true"] {
+  background: color-mix(in srgb, var(--accent), transparent 87%);
+}
+.places-memory {
+  min-height: 5.5rem;
+  padding: 1rem 0;
+  border-top: 1px solid var(--line);
+}
+.places-memory strong {
+  color: var(--text);
+  font-size: 0.9rem;
+}
+.places-memory p {
+  margin: 0.25rem 0 0;
+  font-size: 0.85rem;
+}
+.about-contact {
+  display: flex;
+  justify-content: space-between;
+  align-items: start;
+  gap: 2rem;
+}
+.about-contact-links {
+  display: grid;
+  gap: 0.8rem;
+  padding-top: 0.25rem;
+  font-size: 0.85rem;
+}
+.about-contact-links a:hover {
+  color: var(--accent);
+}
+@media (max-width: 800px) {
+  .about-intro,
+  .about-college {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+  .about-portrait {
+    max-width: 25rem;
+  }
+  .about-college-photos {
+    max-width: 30rem;
+  }
+  .about-contact {
+    flex-direction: column;
+  }
+}
+
+/* Match the skills section to the shared page background. */
+:root .grouped-sections #skills,
+:root:not(.dark) .grouped-sections #skills {
+  background: var(--surface);
+  color: var(--text);
+}
+.grouped-sections #experience .experience-route,
+.grouped-sections #skills > .ocean-decor {
+  display: none;
+}
+.grouped-sections #skills .page-shell > div:first-of-type h2 {
+  font-family: Georgia, serif;
+  font-size: clamp(2.5rem, 4.5vw, 4.5rem);
+  font-weight: 400;
+  line-height: 1.08;
+  letter-spacing: -0.04em;
+}
+:root .grouped-sections #experience,
+:root:not(.dark) .grouped-sections #experience {
+  --experience-canvas: var(--surface);
+  --experience-panel: var(--surface);
+}
+:root.dark .grouped-sections #experience {
+  --experience-rail: color-mix(in srgb, var(--surface) 88%, var(--accent));
+  --experience-active: color-mix(in srgb, var(--surface) 82%, var(--accent));
+}
+.grouped-sections #experience .page-shell > div:first-of-type h2 {
+  font-family: Georgia, serif;
+  font-size: clamp(2.5rem, 4.5vw, 4.5rem);
+  font-weight: 400;
+  line-height: 1.08;
+  letter-spacing: -0.04em;
+}
+.grouped-sections #experience .experience-sheet h3 {
+  font-family: Georgia, serif;
+  font-size: clamp(2rem, 3vw, 3rem);
+  font-weight: 400;
+  line-height: 1.08;
+}
+.grouped-sections #experience .experience-description {
+  font-size: 0.9rem;
+  line-height: 1.7;
+}
+.grouped-sections #skills {
+  --experience-canvas: var(--surface);
+  --experience-panel: var(--surface);
+  --experience-rail: var(--surface);
+  --experience-rail-text: var(--text);
+  --experience-rail-muted: var(--muted);
+  --experience-ink: var(--text);
+  --experience-muted: var(--muted);
+  --experience-line: var(--line);
+  --experience-emphasis: var(--accent);
+  --experience-emphasis-strong: var(--accent);
+  --experience-active: transparent;
+  background: var(--surface);
+  color: var(--text);
+}
+.grouped-sections #skills > .ocean-decor {
+  display: none;
+}
+.grouped-sections #skills .page-shell > div:first-of-type h2 {
+  font-family: Georgia, serif;
+  font-size: clamp(2.5rem, 4.5vw, 4.5rem);
+  font-weight: 400;
+  line-height: 1.08;
+  letter-spacing: -0.04em;
+}
+.grouped-sections #skills {
+  border-top: 1px solid var(--line);
+  margin-top: 2rem;
+}
+.grouped-sections #skills .skill-group {
+  text-align: center;
+  padding: 1.25rem 0 0;
+  border-color: var(--line);
+}
+.grouped-sections #skills .skill-group::before {
+  content: none;
+}
+.grouped-sections #skills .skill-group h3 {
+  font:
+    400 1.25rem Georgia,
+    serif;
+  color: var(--text);
+}
+.grouped-sections #skills .skill-container {
+  grid-template-columns: repeat(auto-fit, minmax(5rem, 1fr));
+  gap: 1rem;
+}
+.grouped-sections #skills .tech-badge {
+  color: var(--muted);
+  font-size: 0.8rem;
+  font-weight: 400;
+  text-align: center;
 }
 
 /* Event carousel */

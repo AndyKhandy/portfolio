@@ -211,14 +211,6 @@ function HeroStarsDecor({
       label: workLabel ? "Gallery" : "Skills",
       href: workLabel ? "#gallery" : "#skills",
     },
-    {
-      x: 1059,
-      y: 664,
-      size: 21,
-      delay: 2.8,
-      label: workLabel ? "Blogs" : "Contact",
-      href: workLabel ? "#blogs" : "#contact",
-    },
   ];
 
   return (

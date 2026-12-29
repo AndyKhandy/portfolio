@@ -1,5 +1,4 @@
 import { ArrowDown } from "lucide-react";
-import SocialLinks from "../ui/SocialLinks";
 import SectionHeading from "../ui/SectionHeading";
 import OceanDecor from "../ui/OceanDecor";
 
@@ -45,7 +44,6 @@ export default function About({
                 Resume
               </a>
             </div>
-            <SocialLinks />
           </div>
         </div>
         <img

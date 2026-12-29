@@ -57,23 +57,6 @@ export default function EditorialLayout() {
           >
             ✧ <span>Gallery</span>
           </Link>
-          <Link
-            className={
-              location.pathname === "/blogs" ||
-              location.pathname.startsWith("/blogs/")
-                ? "active"
-                : undefined
-            }
-            to="/blogs"
-            aria-current={
-              location.pathname === "/blogs" ||
-              location.pathname.startsWith("/blogs/")
-                ? "page"
-                : undefined
-            }
-          >
-            ✧ <span>Blogs</span>
-          </Link>
         </nav>
         <div className="sidebar-bottom">
           <p>Let’s connect.</p>
