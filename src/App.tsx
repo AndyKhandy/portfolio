@@ -4,6 +4,8 @@ import EditorialLayout from "./layouts/EditorialLayout";
 import Landing from "./pages/Landing";
 import Work from "./pages/Work";
 import EventStory from "./pages/EventStory";
+import Gallery from "./pages/Gallery";
+import { Blogs, BlogDetail } from "./pages/Blogs";
 import { AboutAndContact, ExperienceAndSkills } from "./pages/GroupedSections";
 import ExperienceDetail from "./pages/ExperienceDetail";
 import Home from "./pages/Home";
@@ -18,6 +20,9 @@ export default function App() {
         <Route path="work" element={<Work />} />
         <Route path="experience" element={<ExperienceAndSkills />} />
         <Route path="about" element={<AboutAndContact />} />
+        <Route path="gallery" element={<Gallery />} />
+        <Route path="blogs" element={<Blogs />} />
+        <Route path="blogs/:slug" element={<BlogDetail />} />
         <Route path="events/:slug" element={<EventStory />} />
       </Route>
       <Route element={<RootLayout />}>

@@ -41,14 +41,38 @@ export default function EditorialLayout() {
               location.pathname === "/experience" ? "page" : undefined
             }
           >
-            ✧ <span>Experience &amp; Skills</span>
+            ✧ <span>Experience</span>
           </Link>
           <Link
             className={location.pathname === "/about" ? "active" : undefined}
             to="/about"
             aria-current={location.pathname === "/about" ? "page" : undefined}
           >
-            ✧ <span>About &amp; Contact</span>
+            ✧ <span>About</span>
+          </Link>
+          <Link
+            className={location.pathname === "/gallery" ? "active" : undefined}
+            to="/gallery"
+            aria-current={location.pathname === "/gallery" ? "page" : undefined}
+          >
+            ✧ <span>Gallery</span>
+          </Link>
+          <Link
+            className={
+              location.pathname === "/blogs" ||
+              location.pathname.startsWith("/blogs/")
+                ? "active"
+                : undefined
+            }
+            to="/blogs"
+            aria-current={
+              location.pathname === "/blogs" ||
+              location.pathname.startsWith("/blogs/")
+                ? "page"
+                : undefined
+            }
+          >
+            ✧ <span>Blogs</span>
           </Link>
         </nav>
         <div className="sidebar-bottom">

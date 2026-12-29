@@ -184,7 +184,7 @@ function HeroStarsDecor({
       y: 196,
       size: 38,
       delay: 0,
-      label: workLabel ? "About & Contact" : "About",
+      label: workLabel ? "About" : "About",
       href: "#about",
     },
     {
@@ -192,7 +192,7 @@ function HeroStarsDecor({
       y: 150,
       size: 25,
       delay: 0.7,
-      label: workLabel ? "Experience & Skills" : "Experience",
+      label: workLabel ? "Experience" : "Experience",
       href: "#experience",
     },
     {
@@ -203,76 +203,74 @@ function HeroStarsDecor({
       label: workLabel ? "Work" : "Projects",
       href: "#projects",
     },
-    { x: 352, y: 616, size: 22, delay: 2.1, label: "Skills", href: "#skills" },
+    {
+      x: 352,
+      y: 616,
+      size: 22,
+      delay: 2.1,
+      label: workLabel ? "Gallery" : "Skills",
+      href: workLabel ? "#gallery" : "#skills",
+    },
     {
       x: 1059,
       y: 664,
       size: 21,
       delay: 2.8,
-      label: "Contact",
-      href: "#contact",
+      label: workLabel ? "Blogs" : "Contact",
+      href: workLabel ? "#blogs" : "#contact",
     },
   ];
 
   return (
     <svg className={classNames("hero-stars", className)} viewBox="0 0 1440 900">
-      {stars
-        .filter(
-          (star) =>
-            !workLabel || (star.href !== "#skills" && star.href !== "#contact"),
-        )
-        .map((star) => (
-          <g
-            key={`${star.x}-${star.y}`}
-            transform={`translate(${star.x} ${star.y})`}
+      {stars.map((star) => (
+        <g
+          key={`${star.x}-${star.y}`}
+          transform={`translate(${star.x} ${star.y})`}
+        >
+          <a
+            className="hero-star-link"
+            href={star.href}
+            aria-label={`Go to ${star.label}`}
           >
-            <a
-              className="hero-star-link"
-              href={star.href}
-              aria-label={`Go to ${star.label}`}
+            <title>Go to {star.label}</title>
+            <rect
+              className="hero-star-hit-area"
+              x={-star.size * 2}
+              y={-star.size * 2}
+              width={star.size * 4}
+              height={star.size * 4}
+            />
+            <motion.g
+              className="hero-star-mark"
+              animate={reduceMotion ? undefined : { scale: [1, 1.32, 1] }}
+              transition={{
+                duration: 3.2,
+                delay: star.delay,
+                repeat: Infinity,
+                ease: "easeInOut",
+              }}
             >
-              <title>Go to {star.label}</title>
-              <rect
-                className="hero-star-hit-area"
-                x={-star.size * 2}
-                y={-star.size * 2}
-                width={star.size * 4}
-                height={star.size * 4}
+              <path
+                d={`M0 ${-star.size} ${star.size} 0 0 ${star.size} ${-star.size} 0Z`}
+                fill="none"
               />
-              <motion.g
-                className="hero-star-mark"
-                animate={reduceMotion ? undefined : { scale: [1, 1.32, 1] }}
-                transition={{
-                  duration: 3.2,
-                  delay: star.delay,
-                  repeat: Infinity,
-                  ease: "easeInOut",
-                }}
-              >
-                <path
-                  d={`M0 ${-star.size} ${star.size} 0 0 ${star.size} ${-star.size} 0Z`}
-                  fill="none"
-                />
-                <path
-                  d={`M0 ${-star.size * 0.45} ${star.size * 0.45} 0 0 ${star.size * 0.45} ${-star.size * 0.45} 0Z`}
-                  fill="currentColor"
-                />
-                <circle
-                  r={star.size * 0.14}
-                  fill="currentColor"
-                  stroke="none"
-                />
-              </motion.g>
-              <text
-                className="hero-star-label"
-                y={star.size * 2.3}
-                textAnchor="middle"
-              >
-                {star.label}
-              </text>
-            </a>
-          </g>
-        ))}
+              <path
+                d={`M0 ${-star.size * 0.45} ${star.size * 0.45} 0 0 ${star.size * 0.45} ${-star.size * 0.45} 0Z`}
+                fill="currentColor"
+              />
+              <circle r={star.size * 0.14} fill="currentColor" stroke="none" />
+            </motion.g>
+            <text
+              className="hero-star-label"
+              y={star.size * 2.3}
+              textAnchor="middle"
+            >
+              {star.label}
+            </text>
+          </a>
+        </g>
+      ))}
     </svg>
   );
 }

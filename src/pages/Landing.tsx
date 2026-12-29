@@ -39,6 +39,8 @@ export default function Landing() {
       "#projects": "/work",
       "#experience": "/experience",
       "#about": "/about",
+      "#gallery": "/gallery",
+      "#blogs": "/blogs",
     };
     const route = routes[destination];
     if (!route) return;
