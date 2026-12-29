@@ -1680,8 +1680,8 @@ html {
   min-height: 100vh;
   display: grid;
   grid-template-columns: 200px minmax(0, 1fr);
-  border-left: 1px solid var(--line);
-  border-right: 1px solid var(--line);
+  border-left: 0.5px solid var(--line);
+  border-right: 0.5px solid var(--line);
 }
 .editorial-sidebar {
   position: sticky;
@@ -1711,7 +1711,7 @@ html {
 }
 .editorial-sidebar nav a::before {
   content: "";
-  width: 1em;
+  width: 0.5em;
   flex: 0 0 1em;
 }
 .editorial-sidebar nav a.active::before {
@@ -2831,6 +2831,9 @@ html {
 .event-feature-text .event-feature-copy {
   grid-column: 1 / -1;
   max-width: 48rem;
+}
+.event-feature-closing .event-feature-copy {
+  grid-column: 1 / -1;
 }
 .event-feature-reverse .event-feature-copy {
   order: 2;

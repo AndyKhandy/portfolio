@@ -36,9 +36,39 @@ export const galleryPhotos: GalleryPhoto[] = [
     alt: "A smiley face drawn in the sky",
   },
   {
-    id: "uta",
-    imageSrc: "/UTA/UTA.jpeg",
+    id: "tree",
+    imageSrc: "/gallery/TREE.jpeg",
+    alt: "Picture of a christmas tree",
+  },
+  {
+    id: "Andy",
+    imageSrc: "/gallery/ANDY.jpeg",
+    alt: "Picture of a christmas tree",
+  },
+  {
+    id: "bahamas",
+    imageSrc: "/gallery/BAHAMAS.jpeg",
+    alt: "Picture of a christmas tree",
+  },
+  {
+    id: "bow",
+    imageSrc: "/gallery/BOW.jpeg",
+    alt: "Picture of a christmas tree",
+  },
+  {
+    id: "cat",
+    imageSrc: "/gallery/CAT.jpeg",
+    alt: "Picture of a christmas tree",
+  },
+  {
+    id: "New York",
+    imageSrc: "/gallery/NY.jpeg",
     alt: "The University of Texas at Arlington",
+  },
+  {
+    id: "VBeach",
+    imageSrc: "/gallery/VIET.jpeg",
+    alt: "Picture of a christmas tree",
   },
   {
     id: "cruise",

@@ -13,7 +13,7 @@ export const carouselItems: CarouselItem[] = [
     imageSrc: "/events/JPUTA.jpeg",
     title: "Code for Good - UTA",
     description:
-      "“A photo with the other UTA students selected for Code for Good. It was exciting to share the experience with people from my university.”",
+      "A photo with the other UTA students selected for Code for Good. It was exciting to share the experience with people from my university.",
     url: "/events/code-for-good",
   },
   {
@@ -21,7 +21,7 @@ export const carouselItems: CarouselItem[] = [
     imageSrc: "/events/FIDUTA.jpeg",
     title: "FidHacks - UTA",
     description:
-      "“A picture with the other UTA students selected for FidHacks. It was great getting to share the experience with them for my first hackathon!”",
+      "A picture with the other UTA students selected for FidHacks. It was great getting to share the experience with them for my first hackathon!",
     url: "/events/fidhacks",
   },
   {
