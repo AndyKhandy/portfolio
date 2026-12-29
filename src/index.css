@@ -28,6 +28,19 @@
   --signal: #ffb56b;
   --focus: var(--current);
 }
+@media (hover: hover) and (pointer: fine) and (forced-colors: none) {
+  body {
+    cursor:
+      url("/cursors/star.svg") 16 16,
+      auto;
+  }
+  html body :is(a, button, [role="button"], .hero-star-link):hover,
+  html body :is(a, button, [role="button"], .hero-star-link):hover * {
+    cursor:
+      url("/cursors/star-hover.svg") 16 16,
+      pointer;
+  }
+}
 * {
   box-sizing: border-box;
 }
