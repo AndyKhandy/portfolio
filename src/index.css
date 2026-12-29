@@ -2762,6 +2762,111 @@ html {
   line-height: 1.7;
 }
 
+.event-story-feature {
+  max-width: 66rem;
+}
+.event-feature-header {
+  padding-bottom: clamp(2rem, 5vw, 4rem);
+  border-bottom: 1px solid var(--line);
+}
+.event-feature-header .event-caption-label span,
+.event-feature-end span {
+  color: var(--accent);
+  padding: 0 0.5rem;
+}
+.event-feature-header h1 {
+  max-width: 16ch;
+  font-size: clamp(3.4rem, 7vw, 6.5rem);
+  line-height: 1.02;
+  letter-spacing: -0.035em;
+}
+.event-feature-header h1 em {
+  color: var(--accent);
+  font-weight: 400;
+}
+.event-feature-deck {
+  max-width: 40rem;
+  color: var(--muted);
+  font-size: clamp(1.1rem, 2vw, 1.35rem);
+  line-height: 1.6;
+}
+.event-feature-intro {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 2rem;
+  padding: 2.5rem 0;
+}
+.event-feature-intro p,
+.event-feature-copy > p:not(.event-feature-number) {
+  color: var(--muted);
+  line-height: 1.85;
+}
+.event-feature-section {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(2rem, 5vw, 5rem);
+  align-items: start;
+  padding: clamp(2.5rem, 5vw, 4rem) 0;
+  border-top: 1px solid var(--line);
+}
+.event-feature-copy {
+  display: grid;
+  gap: 1rem;
+}
+.event-feature-number,
+.event-feature-end {
+  color: var(--accent);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+}
+.event-feature-copy h2 {
+  font:
+    400 clamp(2rem, 3.5vw, 3rem) / 1.1 Georgia,
+    serif;
+}
+.event-feature-copy strong {
+  color: var(--text);
+}
+.event-feature-text .event-feature-copy {
+  grid-column: 1 / -1;
+  max-width: 48rem;
+}
+.event-feature-reverse .event-feature-copy {
+  order: 2;
+}
+.event-feature-photo-stack {
+  display: grid;
+  gap: 1.5rem;
+  min-width: 0;
+}
+.event-feature-photo img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.event-feature-photo figcaption {
+  margin-top: 0.7rem;
+  color: var(--muted);
+  font-size: 0.8rem;
+  font-style: italic;
+  line-height: 1.5;
+}
+.event-feature-end {
+  margin-top: 2.5rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--line);
+}
+@media (max-width: 700px) {
+  .event-feature-intro,
+  .event-feature-section {
+    grid-template-columns: 1fr;
+  }
+  .event-feature-reverse .event-feature-copy {
+    order: 0;
+  }
+}
+
 /* Personal gallery and writing pages */
 .personal-page {
   max-width: 68rem;
