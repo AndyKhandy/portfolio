@@ -15,21 +15,41 @@ export default function EditorialLayout() {
           ✧ <span>Home</span>
         </Link>
         <nav aria-label="Main navigation">
-          <Link className="active" to="/work" aria-current="page">
+          <Link
+            className={
+              location.pathname === "/work" ||
+              location.pathname.startsWith("/events/")
+                ? "active"
+                : undefined
+            }
+            to="/work"
+            aria-current={
+              location.pathname === "/work" ||
+              location.pathname.startsWith("/events/")
+                ? "page"
+                : undefined
+            }
+          >
             ✦ <span>Work</span>
           </Link>
-          <a href="/classic#experience">
-            ✧ <span>Experience</span>
-          </a>
-          <a href="/classic#skills">
-            ✧ <span>Skills</span>
-          </a>
-          <a href="/classic#about">
-            ✧ <span>About</span>
-          </a>
-          <a href="/classic#contact">
-            ✧ <span>Contact</span>
-          </a>
+          <Link
+            className={
+              location.pathname === "/experience" ? "active" : undefined
+            }
+            to="/experience"
+            aria-current={
+              location.pathname === "/experience" ? "page" : undefined
+            }
+          >
+            ✧ <span>Experience &amp; Skills</span>
+          </Link>
+          <Link
+            className={location.pathname === "/about" ? "active" : undefined}
+            to="/about"
+            aria-current={location.pathname === "/about" ? "page" : undefined}
+          >
+            ✧ <span>About &amp; Contact</span>
+          </Link>
         </nav>
         <div className="sidebar-bottom">
           <p>Let’s connect.</p>

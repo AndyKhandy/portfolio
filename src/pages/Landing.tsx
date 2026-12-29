@@ -17,6 +17,7 @@ export default function Landing() {
     x: number;
     y: number;
     scale: number;
+    target: string;
   } | null>(null);
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
   useEffect(
@@ -34,17 +35,20 @@ export default function Landing() {
     if (zoom) return;
     const destination = star.getAttribute("href");
     if (!destination) return;
-    if (destination !== "#projects") {
-      navigate(`/classic${destination}`);
-      return;
-    }
+    const routes: Record<string, string> = {
+      "#projects": "/work",
+      "#experience": "/experience",
+      "#about": "/about",
+    };
+    const route = routes[destination];
+    if (!route) return;
     if (reduced) {
-      navigate("/work");
+      navigate(route);
       return;
     }
     const shape = star.querySelector(".hero-star-mark");
     if (!shape) {
-      navigate("/work");
+      navigate(route);
       return;
     }
     const rect = shape.getBoundingClientRect();
@@ -52,9 +56,10 @@ export default function Landing() {
       x: rect.left + rect.width / 2,
       y: rect.top + rect.height / 2,
       scale: (Math.max(window.innerWidth, window.innerHeight) * 5) / rect.width,
+      target: destination,
     });
     timer.current = setTimeout(
-      () => navigate("/work", { state: { fromStar: true } }),
+      () => navigate(route, { state: { fromStar: true } }),
       900,
     );
   }
@@ -70,6 +75,7 @@ export default function Landing() {
   return (
     <main
       className={`landing original-landing${zoom ? " landing-zooming" : ""}`}
+      data-zoom-target={zoom?.target}
     >
       <div className="landing-scene" style={zoomStyle} onClick={onStarClick}>
         <Hero standalone />

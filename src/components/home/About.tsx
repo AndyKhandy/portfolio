@@ -3,16 +3,21 @@ import SocialLinks from "../ui/SocialLinks";
 import SectionHeading from "../ui/SectionHeading";
 import OceanDecor from "../ui/OceanDecor";
 
-export default function About() {
+export default function About({
+  projectsHref = "#projects",
+}: {
+  projectsHref?: string;
+}) {
   return (
     <section id="about" className="section ocean-section">
       <OceanDecor variant="wave" className="section-wave" />
-      <OceanDecor variant="coordinates" className="section-coordinate coordinate-about" />
+      <OceanDecor
+        variant="coordinates"
+        className="section-coordinate coordinate-about"
+      />
       <div className="page-shell grid lg:grid-cols-[2fr_1fr] gap-10 sm:grid-cols-1 lg:items-end">
         <div className="left">
-          <SectionHeading
-            title="Software Engineer + Researcher"
-          >
+          <SectionHeading title="Software Engineer + Researcher">
             I build software for real people and enjoy understanding the systems
             behind it. At UT Arlington, I learn through research, internships,
             and personal projects and then turn that curiosity into tools people
@@ -28,7 +33,7 @@ export default function About() {
               Arlington, TX · Expected May 2028
             </p>
             <div className="flex flex-wrap gap-3">
-              <a className="button-primary" href="#projects">
+              <a className="button-primary" href={projectsHref}>
                 View projects <ArrowDown size={17} />
               </a>
               <a
