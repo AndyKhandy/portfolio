@@ -1,6 +1,6 @@
 import { Link, Outlet, useLocation } from "react-router-dom";
 import { useReducedMotion } from "framer-motion";
-import { FileText, Mail } from "lucide-react";
+import { FileText, House, Mail } from "lucide-react";
 import ThemeToggle from "../components/layout/ThemeToggle";
 
 export default function EditorialLayout() {
@@ -11,9 +11,6 @@ export default function EditorialLayout() {
     <div className="editorial-shell">
       {fromStar && <div className="editorial-arrival" aria-hidden="true" />}
       <aside className="editorial-sidebar">
-        <Link className="editorial-home" to="/">
-          ✧ <span>Home</span>
-        </Link>
         <nav aria-label="Main navigation">
           <Link
             className={
@@ -98,7 +95,12 @@ export default function EditorialLayout() {
             </svg>{" "}
             LinkedIn ↗
           </a>
+        </div>
+        <div className="sidebar-controls">
           <ThemeToggle />
+          <Link className="editorial-home" to="/" aria-label="Home">
+            <House size={18} aria-hidden="true" />
+          </Link>
         </div>
       </aside>
       <main className="editorial-content">
