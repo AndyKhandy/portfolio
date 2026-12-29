@@ -21,9 +21,9 @@ export default function App() {
         <Route path="gallery" element={<Gallery />} />
         <Route path="events/:slug" element={<EventStory />} />
         <Route path="projects/:slug" element={<ProjectDetail />} />
+        <Route path="experience/:slug" element={<ExperienceDetail />} />
       </Route>
       <Route element={<RootLayout />}>
-        <Route path="experience/:slug" element={<ExperienceDetail />} />
         <Route path="*" element={<NotFound />} />
       </Route>
     </Routes>

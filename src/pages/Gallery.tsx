@@ -36,7 +36,12 @@ export default function Gallery() {
                 onClick={() => setSelected(photo)}
                 aria-label={`View photo: ${photo.alt}`}
               >
-                <img src={photo.imageSrc} alt={photo.alt} loading="lazy" />
+                <img
+                  src={photo.thumbnailSrc ?? photo.imageSrc}
+                  alt={photo.alt}
+                  loading="lazy"
+                  decoding="async"
+                />
               </button>
             </figure>
           ))}
@@ -51,6 +56,7 @@ export default function Gallery() {
         <dialog
           ref={dialogRef}
           className="gallery-dialog"
+          aria-label={`Photo: ${selected.alt}`}
           onCancel={(event) => {
             event.preventDefault();
             setSelected(null);
@@ -67,7 +73,10 @@ export default function Gallery() {
             >
               ×
             </button>
-            <img src={selected.imageSrc} alt={selected.alt} />
+            <img
+              src={selected.fullSrc ?? selected.imageSrc}
+              alt={selected.alt}
+            />
           </div>
         </dialog>
       )}

@@ -1,47 +1,16 @@
 import { Menu, X } from "lucide-react";
 import { motion, useReducedMotion } from "framer-motion";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 import ThemeToggle from "./ThemeToggle";
 
-const links = ["About", "Experience", "Projects", "Skills", "Contact"];
+const links = ["Work", "Experience", "About", "Gallery"];
 
 export default function Navbar() {
   const [open, setOpen] = useState(false);
-  const [activeSection, setActiveSection] = useState("");
   const { pathname } = useLocation();
   const reduceMotion = useReducedMotion();
-  const [showNavbar, setShowNavbar] = useState(pathname !== "/");
-
-  useEffect(() => {
-    const updateVisibility = () => {
-      const about = document.getElementById("about");
-      const pastHero =
-        pathname !== "/" || Boolean(about && window.scrollY >= about.offsetTop);
-      setShowNavbar(pastHero);
-      const current = [...links].reverse().find((name) => {
-        const section = document.getElementById(name.toLowerCase());
-        return (
-          section &&
-          section.getBoundingClientRect().top <= window.innerHeight * 0.35
-        );
-      });
-      setActiveSection(current ?? "");
-    };
-
-    const frame = requestAnimationFrame(updateVisibility);
-    window.addEventListener("scroll", updateVisibility, { passive: true });
-
-    return () => {
-      cancelAnimationFrame(frame);
-      window.removeEventListener("scroll", updateVisibility);
-    };
-  }, [pathname]);
-
-  const href = (name: string) =>
-    pathname === "/" ? `#${name.toLowerCase()}` : `/#${name.toLowerCase()}`;
-
-  if (!showNavbar) return null;
+  const href = (name: string) => `/${name.toLowerCase()}`;
 
   return (
     <motion.header
@@ -60,7 +29,7 @@ export default function Navbar() {
               className="nav-link"
               key={name}
               href={href(name)}
-              aria-current={activeSection === name ? "location" : undefined}
+              aria-current={pathname === href(name) ? "page" : undefined}
             >
               {name}
             </a>

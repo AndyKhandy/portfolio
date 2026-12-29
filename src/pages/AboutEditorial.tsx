@@ -27,10 +27,11 @@ export default function AboutEditorial() {
           <h2>The University of Texas at Arlington.</h2>
           <p>
             I’m studying computer science at UT Arlington and exploring software
-            engineering through coursework, research, and projects. I also really enjoy Archery :)
+            engineering through coursework, research, and projects. I also
+            really enjoy Archery :)
           </p>
           <Link to="/work" className="editorial-link">
-            Explore my work ↗
+            Explore my work ↗&#xFE0E;
           </Link>
         </div>
         <div className="about-college-photos" aria-label="College photo spaces">
@@ -38,7 +39,7 @@ export default function AboutEditorial() {
             <img src="/UTA/UTA.jpeg" alt="Picture of UTA" />
           </div>
           <div>
-             <img src="/UTA/ARCHERY.jpeg" alt="Picture of Archery :)" />
+            <img src="/UTA/ARCHERY.jpeg" alt="Picture of Archery :)" />
           </div>
         </div>
       </section>

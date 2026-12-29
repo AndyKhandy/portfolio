@@ -33,11 +33,17 @@ export default function EditorialLayout() {
           </Link>
           <Link
             className={
-              location.pathname === "/experience" ? "active" : undefined
+              location.pathname === "/experience" ||
+              location.pathname.startsWith("/experience/")
+                ? "active"
+                : undefined
             }
             to="/experience"
             aria-current={
-              location.pathname === "/experience" ? "page" : undefined
+              location.pathname === "/experience" ||
+              location.pathname.startsWith("/experience/")
+                ? "page"
+                : undefined
             }
           >
             <span>Experience</span>

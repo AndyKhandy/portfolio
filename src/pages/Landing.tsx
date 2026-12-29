@@ -61,7 +61,7 @@ export default function Landing() {
     });
     timer.current = setTimeout(
       () => navigate(route, { state: { fromStar: true } }),
-      1000,
+      800,
     );
   }
 

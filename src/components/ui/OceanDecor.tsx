@@ -4,11 +4,9 @@ type OceanDecorVariant =
   | "compass"
   | "compass-ribbon"
   | "coordinates"
-  | "current"
   | "hero-map"
   | "hero-stars"
   | "project-stars"
-  | "ribbon"
   | "wave";
 
 interface OceanDecorProps {
@@ -71,43 +69,6 @@ function CompassDecor({ className }: Pick<OceanDecorProps, "className">) {
   );
 }
 
-function RibbonDecor({ className }: Pick<OceanDecorProps, "className">) {
-  return (
-    <svg
-      aria-hidden="true"
-      className={classNames("ribbon", className)}
-      fill="none"
-      viewBox="0 0 1440 360"
-    >
-      <path
-        className="ribbon-band ribbon-band-shadow"
-        d="M-80 270C230 44 510 404 790 176S1210 42 1520 126"
-        strokeWidth="72"
-      />
-      <path
-        className="ribbon-band"
-        d="M-80 270C230 44 510 404 790 176S1210 42 1520 126"
-        strokeWidth="54"
-      />
-      <path
-        className="ribbon-thread"
-        d="M-80 270C230 44 510 404 790 176S1210 42 1520 126"
-        strokeDasharray="2 18"
-        strokeWidth="2"
-      />
-      <path
-        className="ribbon-diamonds"
-        d="M105 236l12-12 12 12-12 12-12-12Zm84-57 12-12 12 12-12 12-12-12Zm84-44 12-12 12 12-12 12-12-12Zm84 4 12-12 12 12-12 12-12-12Zm84 65 12-12 12 12-12 12-12-12Zm84 46 12-12 12 12-12 12-12-12Zm84-44 12-12 12 12-12 12-12-12Zm84-70 12-12 12 12-12 12-12-12Zm84-39 12-12 12 12-12 12-12-12Zm84 10 12-12 12 12-12 12-12-12Z"
-        fill="currentColor"
-      />
-      <path
-        className="ribbon-chevrons"
-        d="m74 230 17 17-17 17m18-17h-39m706-76 17 17-17 17m18-17h-39m588-80 17 17-17 17m18-17h-39M270 142l12 12-12 12m14-12h-28m338 73 12 12-12 12m14-12h-28m358-92 12 12-12 12m14-12h-28"
-      />
-    </svg>
-  );
-}
-
 function CompassRibbonDecor({ className }: Pick<OceanDecorProps, "className">) {
   return (
     <svg
@@ -138,22 +99,6 @@ function CompassRibbonDecor({ className }: Pick<OceanDecorProps, "className">) {
         <path d="m0-18 18 18L0 18-18 0 0-18Z" />
         <circle r="5" fill="currentColor" stroke="none" />
       </g>
-    </svg>
-  );
-}
-
-function CurrentDecor({ className }: Pick<OceanDecorProps, "className">) {
-  return (
-    <svg
-      aria-hidden="true"
-      className={classNames("current", className)}
-      fill="none"
-      preserveAspectRatio="none"
-      viewBox="0 0 1440 4000"
-    >
-      <path d="M-100 500C100 410 330 470 520 600C650 690 660 760 700 800C850 900 1040 1030 1050 1220C1060 1350 960 1470 900 1570C850 1700 630 1810 520 1930C400 2060 440 2260 600 2350C760 2450 990 2590 1030 2700C1060 2810 970 3000 880 3120C820 3230 620 3330 520 3410C430 3550 460 3750 620 3840C680 3900 710 3960 720 4000" />
-      <path d="M-100 526C100 436 330 496 520 626C650 716 660 786 700 826C850 926 1040 1056 1050 1246C1060 1376 960 1496 900 1596C850 1726 630 1836 520 1956C400 2086 440 2286 600 2376C760 2476 990 2616 1030 2726C1060 2836 970 3026 880 3146C820 3256 620 3356 520 3436C430 3576 460 3776 620 3866C680 3926 710 3986 720 4026" />
-      <path d="M-100 552C100 462 330 522 520 652C650 742 660 812 700 852C850 952 1040 1082 1050 1272C1060 1402 960 1522 900 1622C850 1752 630 1862 520 1982C400 2112 440 2312 600 2402C760 2502 990 2642 1030 2752C1060 2862 970 3052 880 3172C820 3282 620 3382 520 3462C430 3602 460 3802 620 3892C680 3952 710 4012 720 4052" />
     </svg>
   );
 }
@@ -370,11 +315,10 @@ export default function OceanDecor({
     return <CompassRibbonDecor className={className} />;
   if (variant === "coordinates")
     return <CoordinatesDecor className={className} />;
-  if (variant === "current") return <CurrentDecor className={className} />;
   if (variant === "hero-map") return <HeroMapDecor className={className} />;
   if (variant === "hero-stars")
     return <HeroStarsDecor className={className} workLabel={workLabel} />;
   if (variant === "project-stars")
     return <ProjectStarsDecor className={className} />;
-  return <RibbonDecor className={className} />;
+  return null;
 }
