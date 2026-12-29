@@ -1848,16 +1848,21 @@ html {
   display: flex;
   justify-content: space-between;
 }
-@media (max-width: 800px) {
+@media (max-width: 920px) {
   .editorial-shell {
     width: calc(100% - 2rem);
     display: block;
   }
   .editorial-sidebar {
     position: relative;
+    background-color: var(--surface);
     height: auto;
     padding: 1.25rem;
-    display: block;
+    display: flex;
+    position: sticky;
+    align-items: center;
+    justify-content: space-evenly;
+    z-index: 999;
   }
   .editorial-sidebar nav {
     display: flex;
