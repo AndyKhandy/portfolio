@@ -214,56 +214,98 @@ function HeroStarsDecor({
   ];
 
   return (
-    <svg className={classNames("hero-stars", className)} viewBox="0 0 1440 900">
-      {stars.map((star) => (
-        <g
-          key={`${star.x}-${star.y}`}
-          transform={`translate(${star.x} ${star.y})`}
-        >
-          <a
-            className="hero-star-link"
-            href={star.href}
-            aria-label={`Go to ${star.label}`}
+    <>
+      <svg
+        className={classNames("hero-stars", className)}
+        viewBox="0 0 1440 900"
+      >
+        {stars.map((star) => (
+          <g
+            key={`${star.x}-${star.y}`}
+            transform={`translate(${star.x} ${star.y})`}
           >
-            <title>Go to {star.label}</title>
-            <rect
-              className="hero-star-hit-area"
-              x={-star.size * 2}
-              y={-star.size * 2}
-              width={star.size * 4}
-              height={star.size * 4}
-            />
-            <motion.g
-              className="hero-star-mark"
-              animate={reduceMotion ? undefined : { scale: [1, 1.32, 1] }}
-              transition={{
-                duration: 3.2,
-                delay: star.delay,
-                repeat: Infinity,
-                ease: "easeInOut",
-              }}
+            <a
+              className="hero-star-link"
+              href={star.href}
+              aria-label={`Go to ${star.label}`}
             >
-              <path
-                d={`M0 ${-star.size} ${star.size} 0 0 ${star.size} ${-star.size} 0Z`}
-                fill="none"
+              <title>Go to {star.label}</title>
+              <rect
+                className="hero-star-hit-area"
+                x={-star.size * 2}
+                y={-star.size * 2}
+                width={star.size * 4}
+                height={star.size * 4}
               />
-              <path
-                d={`M0 ${-star.size * 0.45} ${star.size * 0.45} 0 0 ${star.size * 0.45} ${-star.size * 0.45} 0Z`}
-                fill="currentColor"
-              />
-              <circle r={star.size * 0.14} fill="currentColor" stroke="none" />
-            </motion.g>
-            <text
-              className="hero-star-label"
-              y={star.size * 2.3}
-              textAnchor="middle"
+              <motion.g
+                className="hero-star-mark"
+                animate={reduceMotion ? undefined : { scale: [1, 1.32, 1] }}
+                transition={{
+                  duration: 3.2,
+                  delay: star.delay,
+                  repeat: Infinity,
+                  ease: "easeInOut",
+                }}
+              >
+                <path
+                  d={`M0 ${-star.size} ${star.size} 0 0 ${star.size} ${-star.size} 0Z`}
+                  fill="none"
+                />
+                <path
+                  d={`M0 ${-star.size * 0.45} ${star.size * 0.45} 0 0 ${star.size * 0.45} ${-star.size * 0.45} 0Z`}
+                  fill="currentColor"
+                />
+                <circle
+                  r={star.size * 0.14}
+                  fill="currentColor"
+                  stroke="none"
+                />
+              </motion.g>
+              <text
+                className="hero-star-label"
+                y={star.size * 2.3}
+                textAnchor="middle"
+              >
+                {star.label}
+              </text>
+            </a>
+          </g>
+        ))}
+      </svg>
+      {workLabel && (
+        <div className="mobile-hero-stars">
+          {stars.map((star) => (
+            <a
+              className="hero-star-link mobile-hero-star"
+              key={star.href}
+              href={star.href}
+              aria-label={`Go to ${star.label}`}
             >
-              {star.label}
-            </text>
-          </a>
-        </g>
-      ))}
-    </svg>
+              <motion.svg
+                className="hero-star-mark"
+                viewBox="-42 -42 84 84"
+                aria-hidden="true"
+                animate={reduceMotion ? undefined : { scale: [1, 1.2, 1] }}
+                transition={{
+                  duration: 3.2,
+                  delay: star.delay,
+                  repeat: Infinity,
+                  ease: "easeInOut",
+                }}
+              >
+                <path
+                  d="M0 -30 30 0 0 30 -30 0Z"
+                  fill="none"
+                  stroke="currentColor"
+                />
+                <path d="M0 -14 14 0 0 14 -14 0Z" fill="currentColor" />
+              </motion.svg>
+              <span>{star.label}</span>
+            </a>
+          ))}
+        </div>
+      )}
+    </>
   );
 }
 

@@ -40,7 +40,6 @@ export default function Landing() {
       "#experience": "/experience",
       "#about": "/about",
       "#gallery": "/gallery",
-      "#blogs": "/blogs",
     };
     const route = routes[destination];
     if (!route) return;
@@ -62,7 +61,7 @@ export default function Landing() {
     });
     timer.current = setTimeout(
       () => navigate(route, { state: { fromStar: true } }),
-      900,
+      1000,
     );
   }
 

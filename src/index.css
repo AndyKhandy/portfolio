@@ -508,6 +508,60 @@ html {
   opacity: 0.72;
   pointer-events: auto;
 }
+.mobile-hero-stars {
+  display: none;
+}
+@media (max-width: 600px) {
+  .original-landing .hero-stars {
+    display: none;
+  }
+  .mobile-hero-stars {
+    position: absolute;
+    inset: 0;
+    display: block;
+    pointer-events: none;
+  }
+  .mobile-hero-star {
+    position: absolute;
+    display: grid;
+    justify-items: center;
+    min-width: 4.5rem;
+    color: var(--accent);
+    font-size: 0.65rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    pointer-events: auto;
+  }
+  .mobile-hero-star svg {
+    width: 3.2rem;
+    height: 3.2rem;
+  }
+  .mobile-hero-star span {
+    color: var(--text);
+  }
+  .mobile-hero-star:nth-child(1) {
+    top: 29%;
+    left: 8%;
+  }
+  .mobile-hero-star:nth-child(2) {
+    top: 29%;
+    right: 8%;
+  }
+  .mobile-hero-star:nth-child(3) {
+    top: 65%;
+    right: 8%;
+  }
+  .mobile-hero-star:nth-child(4) {
+    top: 65%;
+    left: 8%;
+  }
+  .original-landing .hero-signal {
+    font-size: clamp(0.45rem, 2vw, 0.6rem);
+    white-space: normal;
+    padding-inline: 0.75rem;
+  }
+}
 
 .hero-star-link {
   cursor: pointer;
@@ -1768,6 +1822,13 @@ html {
   height: 2.5rem;
   border: 1px solid var(--line);
   border-radius: 999px;
+  transition:
+    border-color 180ms ease,
+    background-color 180ms ease;
+}
+.sidebar-controls .editorial-home:hover {
+  border-color: var(--accent);
+  background: var(--surface-alt);
 }
 .editorial-content {
   min-width: 0;
