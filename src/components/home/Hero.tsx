@@ -2,7 +2,7 @@ import { ChevronsDown } from "lucide-react";
 import { motion, useReducedMotion } from "framer-motion";
 import OceanDecor from "../ui/OceanDecor";
 
-export default function Hero() {
+export default function Hero({ standalone = false }: { standalone?: boolean }) {
   const reduceMotion = useReducedMotion();
   const playIntro = !reduceMotion;
 
@@ -79,7 +79,7 @@ export default function Hero() {
         }}
         transition={{ delay: 1.5, duration: 0.26, ease: "easeOut" }}
       >
-        <OceanDecor variant="hero-stars" className="hero-stars" />
+        <OceanDecor variant="hero-stars" className="hero-stars" workLabel={standalone} />
       </motion.div>
       <motion.div
         animate={{ opacity: 1, y: 0 }}
@@ -169,7 +169,7 @@ export default function Hero() {
       >
         CURIOSITY · LEARNING · BUILDING · DISCOVERY · CURIOSITY · LEARNING
       </motion.p>
-      <motion.a
+      {!standalone && <motion.a
         aria-label="Scroll to About"
         className="scroll-cue"
         href="#about"
@@ -180,7 +180,7 @@ export default function Hero() {
         <span aria-hidden="true">
           <ChevronsDown size={40} />
         </span>
-      </motion.a>
+      </motion.a>}
     </section>
   );
 }

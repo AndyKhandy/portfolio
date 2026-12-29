@@ -14,6 +14,7 @@ type OceanDecorVariant =
 interface OceanDecorProps {
   variant: OceanDecorVariant;
   className?: string;
+  workLabel?: boolean;
 }
 
 const classNames = (variant: OceanDecorVariant, className?: string) =>
@@ -172,7 +173,7 @@ function HeroMapDecor({ className }: Pick<OceanDecorProps, "className">) {
   );
 }
 
-function HeroStarsDecor({ className }: Pick<OceanDecorProps, "className">) {
+function HeroStarsDecor({ className, workLabel }: Pick<OceanDecorProps, "className" | "workLabel">) {
   const reduceMotion = useReducedMotion();
   const stars = [
     { x: 232, y: 196, size: 38, delay: 0, label: "About", href: "#about" },
@@ -189,7 +190,7 @@ function HeroStarsDecor({ className }: Pick<OceanDecorProps, "className">) {
       y: 582,
       size: 32,
       delay: 1.4,
-      label: "Projects",
+      label: workLabel ? "Work" : "Projects",
       href: "#projects",
     },
     { x: 352, y: 616, size: 22, delay: 2.1, label: "Skills", href: "#skills" },
@@ -307,7 +308,7 @@ function CoordinatesDecor({ className }: Pick<OceanDecorProps, "className">) {
   );
 }
 
-export default function OceanDecor({ variant, className }: OceanDecorProps) {
+export default function OceanDecor({ variant, className, workLabel }: OceanDecorProps) {
   if (variant === "wave") return <WaveDecor className={className} />;
   if (variant === "compass") return <CompassDecor className={className} />;
   if (variant === "compass-ribbon")
@@ -316,7 +317,7 @@ export default function OceanDecor({ variant, className }: OceanDecorProps) {
     return <CoordinatesDecor className={className} />;
   if (variant === "current") return <CurrentDecor className={className} />;
   if (variant === "hero-map") return <HeroMapDecor className={className} />;
-  if (variant === "hero-stars") return <HeroStarsDecor className={className} />;
+  if (variant === "hero-stars") return <HeroStarsDecor className={className} workLabel={workLabel} />;
   if (variant === "project-stars")
     return <ProjectStarsDecor className={className} />;
   return <RibbonDecor className={className} />;
