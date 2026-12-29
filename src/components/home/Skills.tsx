@@ -25,7 +25,7 @@ export default function Skills() {
                         aria-hidden="true"
                       />
                     ) : (
-                      <Code2 className="size-4" aria-hidden="true" />
+                      <Code2 className="size-4 font-bold" aria-hidden="true" />
                     )}
                     {item}
                   </span>

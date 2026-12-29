@@ -5,39 +5,39 @@ import {
   type CaseStudy,
   type CaseStudyHighlight,
   type Update,
-  type UpdateType,
 } from "../data/projects";
+import { useEffect } from "react";
 
 interface DetailProps {
   label: string;
   value: string;
 }
 
-const updateStyles: Record<UpdateType, string> = {
-  feature:
-    "border-emerald-900 bg-emerald-800 text-white",
-  fix: "border-red-900 bg-red-700 text-white",
-  improvement:
-    "border-amber-900 bg-amber-400 text-amber-950 dark:border-amber-100 dark:bg-amber-300",
-  refactor:
-    "border-violet-900 bg-violet-700 text-white",
-};
-
 export default function ProjectDetail({ detailSlug }: { detailSlug?: string }) {
   const { slug: routeSlug } = useParams();
   const slug = detailSlug ?? routeSlug;
   const project = projects.find((item) => item.slug === slug);
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, [slug]);
+
   if (!project) return <Navigate to="/not-found" replace />;
 
   return (
-    <div className={detailSlug ? "detail-dialog-content" : "page-shell py-24 sm:py-32"}>
-      {!detailSlug && <Link
-        className="inline-flex items-center gap-2 text-sm font-semibold text-[var(--accent)] hover:underline"
-        to="/#projects"
-      >
-        <ArrowLeft size={16} /> All projects
-      </Link>}
-      <article className={detailSlug ? "max-w-3xl" : "mt-10 max-w-3xl"}>
+    <div
+      className={
+        detailSlug ? "detail-dialog-content project-detail" : "project-detail"
+      }
+    >
+      {!detailSlug && (
+        <Link
+          className="inline-flex items-center gap-2 text-sm font-semibold text-[var(--accent)] hover:underline"
+          to="/work"
+        >
+          <ArrowLeft size={16} /> Go back
+        </Link>
+      )}
+      <article className={detailSlug ? "" : "mt-10"}>
         <h1 className="text-4xl font-bold tracking-tight sm:text-6xl">
           {project.title}
         </h1>
@@ -53,10 +53,10 @@ export default function ProjectDetail({ detailSlug }: { detailSlug?: string }) {
             </span>
           ))}
         </div>
-        <div className="mt-10 flex flex-wrap gap-3">
+        <div className="project-detail-links">
           {project.githubUrl && (
             <a
-              className="button-secondary"
+              className="project-detail-link"
               href={project.githubUrl}
               target="_blank"
               rel="noreferrer"
@@ -66,7 +66,7 @@ export default function ProjectDetail({ detailSlug }: { detailSlug?: string }) {
           )}
           {project.liveDemoUrl && (
             <a
-              className="button-primary"
+              className="project-detail-link"
               href={project.liveDemoUrl}
               target="_blank"
               rel="noreferrer"
@@ -75,9 +75,21 @@ export default function ProjectDetail({ detailSlug }: { detailSlug?: string }) {
             </a>
           )}
         </div>
-        {project.caseStudy && <CaseStudyContent caseStudy={project.caseStudy} />}
+        {(project.screenshots[0] || project.image) && (
+          <figure className="project-detail-image">
+            <img
+              src={project.screenshots[0] || project.image || undefined}
+              alt={`${project.title} project screenshot`}
+            />
+          </figure>
+        )}
+        {project.caseStudy && (
+          <CaseStudyContent caseStudy={project.caseStudy} />
+        )}
         {(project.challenges || project.updates?.length || project.result) && (
-          <div className={`detail-grid ${project.caseStudy ? "mt-10" : "mt-16"}`}>
+          <div
+            className={`detail-grid ${project.caseStudy ? "mt-10" : "mt-16"}`}
+          >
             {project.challenges && (
               <Detail label="Challenges" value={project.challenges} />
             )}
@@ -95,47 +107,49 @@ export default function ProjectDetail({ detailSlug }: { detailSlug?: string }) {
 function CaseStudyContent({ caseStudy }: { caseStudy: CaseStudy }) {
   return (
     <div className="case-study mt-16">
-      <section className="case-study-intro">
+      <section className="project-detail-context">
         <div>
           <h2 className="text-lg font-bold">Context</h2>
-          <p className="mt-2 leading-7 text-[var(--muted)]">{caseStudy.context}</p>
+          <p className="mt-2 leading-7 text-[var(--muted)]">
+            {caseStudy.context}
+          </p>
         </div>
-        <div className="case-study-outcome">
-          <CheckCircle2 aria-hidden="true" size={20} />
-          <div>
-            <p className="text-sm font-bold uppercase tracking-[0.1em]">Outcome</p>
-            <p className="mt-2 leading-7">{caseStudy.outcome}</p>
+      </section>
+
+      <div className="project-detail-columns">
+        <section className="case-study-section" aria-labelledby="built-heading">
+          <h2 id="built-heading">What I built</h2>
+          <ol className="case-study-list">
+            {caseStudy.ownership.map((item) => (
+              <li key={item}>{item}</li>
+            ))}
+          </ol>
+        </section>
+
+        <section
+          className="case-study-section"
+          aria-labelledby="decision-heading"
+        >
+          <h2 id="decision-heading">Key engineering decision</h2>
+          <div className="decision-card">
+            <h3>{caseStudy.decision.title}</h3>
+            <p>{caseStudy.decision.rationale}</p>
           </div>
+        </section>
+      </div>
+
+      <section className="case-study-outcome">
+        <CheckCircle2 aria-hidden="true" size={20} />
+        <div>
+          <h2>Outcome</h2>
+          <p className="mt-2 leading-7">{caseStudy.outcome}</p>
         </div>
       </section>
 
-      <section className="case-study-section" aria-labelledby="built-heading">
-        <h2 id="built-heading">What I built</h2>
-        <ol className="case-study-list">
-          {caseStudy.ownership.map((item) => (
-            <li key={item}>{item}</li>
-          ))}
-        </ol>
-      </section>
-
-      <section className="case-study-section" aria-labelledby="architecture-heading">
-        <h2 id="architecture-heading">Architecture at a glance</h2>
-        <ol className="architecture-flow">
-          {caseStudy.architecture.map((step) => (
-            <li key={step}>{step}</li>
-          ))}
-        </ol>
-      </section>
-
-      <section className="case-study-section" aria-labelledby="decision-heading">
-        <h2 id="decision-heading">Key engineering decision</h2>
-        <div className="decision-card">
-          <h3>{caseStudy.decision.title}</h3>
-          <p>{caseStudy.decision.rationale}</p>
-        </div>
-      </section>
-
-      <section className="case-study-section" aria-labelledby="highlights-heading">
+      <section
+        className="case-study-section"
+        aria-labelledby="highlights-heading"
+      >
         <h2 id="highlights-heading">Engineering highlights</h2>
         <div className="case-study-highlights">
           {caseStudy.highlights.map((highlight) => (
@@ -150,9 +164,7 @@ function CaseStudyContent({ caseStudy }: { caseStudy: CaseStudy }) {
 function HighlightCard({ highlight }: { highlight: CaseStudyHighlight }) {
   return (
     <article className="case-study-highlight">
-      <span
-        className={`case-study-label ${updateStyles[highlight.type]}`}
-      >
+      <span className="case-study-label project-detail-label">
         {highlight.type}
       </span>
       <h3>{highlight.title}</h3>
@@ -183,9 +195,7 @@ function Updates({ updates }: { updates: Update[] }) {
             key={`${update.date}-${update.text}`}
           >
             <div className="flex flex-wrap items-center gap-2">
-              <span
-                className={`rounded-sm border-2 px-1.5 py-0.5 text-[0.65rem] font-black tracking-[0.12em] uppercase shadow-[2px_2px_0_var(--text)] ${updateStyles[update.type]}`}
-              >
+              <span className="case-study-label project-detail-label">
                 {update.type}
               </span>
               <time className="text-xs font-bold uppercase tracking-[0.08em] text-[var(--muted)]">

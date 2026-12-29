@@ -10,14 +10,16 @@
     "preview": "vite preview"
   },
   "dependencies": {
+    "@tailwindcss/vite": "latest",
     "@vitejs/plugin-react": "latest",
     "framer-motion": "latest",
     "lucide-react": "latest",
     "react": "latest",
     "react-dom": "latest",
     "react-router-dom": "latest",
+    "react-simple-maps": "^5.1.0",
     "tailwindcss": "latest",
-    "@tailwindcss/vite": "latest",
+    "us-atlas": "^3.0.1",
     "vite": "latest"
   },
   "devDependencies": {

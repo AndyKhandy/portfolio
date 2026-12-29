@@ -1,10 +1,8 @@
-import SocialLinks from "../ui/SocialLinks";
-import OceanDecor from "../ui/OceanDecor";
+
+
 export default function Contact() {
   return (
     <section id="contact" className="section ocean-section">
-      <OceanDecor variant="wave" className="section-wave" />
-      <OceanDecor variant="coordinates" className="section-coordinate coordinate-contact" />
       <div className="page-shell">
         <div className="contact-card">
           <div className="contact-copy">
@@ -18,9 +16,6 @@ export default function Contact() {
             <p className="mt-4 max-w-xl leading-7 text-[var(--muted)]">
               Feel free to reach out to me about the color blue: my favorite color :)
             </p>
-            <div className="mt-8">
-              <SocialLinks labels />
-            </div>
             <div className="contact-gallery">
               <img
                 src="/me/cruise.jpeg"

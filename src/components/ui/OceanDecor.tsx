@@ -4,16 +4,15 @@ type OceanDecorVariant =
   | "compass"
   | "compass-ribbon"
   | "coordinates"
-  | "current"
   | "hero-map"
   | "hero-stars"
   | "project-stars"
-  | "ribbon"
   | "wave";
 
 interface OceanDecorProps {
   variant: OceanDecorVariant;
   className?: string;
+  workLabel?: boolean;
 }
 
 const classNames = (variant: OceanDecorVariant, className?: string) =>
@@ -70,43 +69,6 @@ function CompassDecor({ className }: Pick<OceanDecorProps, "className">) {
   );
 }
 
-function RibbonDecor({ className }: Pick<OceanDecorProps, "className">) {
-  return (
-    <svg
-      aria-hidden="true"
-      className={classNames("ribbon", className)}
-      fill="none"
-      viewBox="0 0 1440 360"
-    >
-      <path
-        className="ribbon-band ribbon-band-shadow"
-        d="M-80 270C230 44 510 404 790 176S1210 42 1520 126"
-        strokeWidth="72"
-      />
-      <path
-        className="ribbon-band"
-        d="M-80 270C230 44 510 404 790 176S1210 42 1520 126"
-        strokeWidth="54"
-      />
-      <path
-        className="ribbon-thread"
-        d="M-80 270C230 44 510 404 790 176S1210 42 1520 126"
-        strokeDasharray="2 18"
-        strokeWidth="2"
-      />
-      <path
-        className="ribbon-diamonds"
-        d="M105 236l12-12 12 12-12 12-12-12Zm84-57 12-12 12 12-12 12-12-12Zm84-44 12-12 12 12-12 12-12-12Zm84 4 12-12 12 12-12 12-12-12Zm84 65 12-12 12 12-12 12-12-12Zm84 46 12-12 12 12-12 12-12-12Zm84-44 12-12 12 12-12 12-12-12Zm84-70 12-12 12 12-12 12-12-12Zm84-39 12-12 12 12-12 12-12-12Zm84 10 12-12 12 12-12 12-12-12Z"
-        fill="currentColor"
-      />
-      <path
-        className="ribbon-chevrons"
-        d="m74 230 17 17-17 17m18-17h-39m706-76 17 17-17 17m18-17h-39m588-80 17 17-17 17m18-17h-39M270 142l12 12-12 12m14-12h-28m338 73 12 12-12 12m14-12h-28m358-92 12 12-12 12m14-12h-28"
-      />
-    </svg>
-  );
-}
-
 function CompassRibbonDecor({ className }: Pick<OceanDecorProps, "className">) {
   return (
     <svg
@@ -141,22 +103,6 @@ function CompassRibbonDecor({ className }: Pick<OceanDecorProps, "className">) {
   );
 }
 
-function CurrentDecor({ className }: Pick<OceanDecorProps, "className">) {
-  return (
-    <svg
-      aria-hidden="true"
-      className={classNames("current", className)}
-      fill="none"
-      preserveAspectRatio="none"
-      viewBox="0 0 1440 4000"
-    >
-      <path d="M-100 500C100 410 330 470 520 600C650 690 660 760 700 800C850 900 1040 1030 1050 1220C1060 1350 960 1470 900 1570C850 1700 630 1810 520 1930C400 2060 440 2260 600 2350C760 2450 990 2590 1030 2700C1060 2810 970 3000 880 3120C820 3230 620 3330 520 3410C430 3550 460 3750 620 3840C680 3900 710 3960 720 4000" />
-      <path d="M-100 526C100 436 330 496 520 626C650 716 660 786 700 826C850 926 1040 1056 1050 1246C1060 1376 960 1496 900 1596C850 1726 630 1836 520 1956C400 2086 440 2286 600 2376C760 2476 990 2616 1030 2726C1060 2836 970 3026 880 3146C820 3256 620 3356 520 3436C430 3576 460 3776 620 3866C680 3926 710 3986 720 4026" />
-      <path d="M-100 552C100 462 330 522 520 652C650 742 660 812 700 852C850 952 1040 1082 1050 1272C1060 1402 960 1522 900 1622C850 1752 630 1862 520 1982C400 2112 440 2312 600 2402C760 2502 990 2642 1030 2752C1060 2862 970 3052 880 3172C820 3282 620 3382 520 3462C430 3602 460 3802 620 3892C680 3952 710 4012 720 4052" />
-    </svg>
-  );
-}
-
 function HeroMapDecor({ className }: Pick<OceanDecorProps, "className">) {
   return (
     <svg
@@ -172,16 +118,26 @@ function HeroMapDecor({ className }: Pick<OceanDecorProps, "className">) {
   );
 }
 
-function HeroStarsDecor({ className }: Pick<OceanDecorProps, "className">) {
+function HeroStarsDecor({
+  className,
+  workLabel,
+}: Pick<OceanDecorProps, "className" | "workLabel">) {
   const reduceMotion = useReducedMotion();
   const stars = [
-    { x: 232, y: 196, size: 38, delay: 0, label: "About", href: "#about" },
+    {
+      x: 232,
+      y: 196,
+      size: 38,
+      delay: 0,
+      label: workLabel ? "About" : "About",
+      href: "#about",
+    },
     {
       x: 1133,
       y: 150,
       size: 25,
       delay: 0.7,
-      label: "Experience",
+      label: workLabel ? "Experience" : "Experience",
       href: "#experience",
     },
     {
@@ -189,71 +145,112 @@ function HeroStarsDecor({ className }: Pick<OceanDecorProps, "className">) {
       y: 582,
       size: 32,
       delay: 1.4,
-      label: "Projects",
+      label: workLabel ? "Work" : "Projects",
       href: "#projects",
     },
-    { x: 352, y: 616, size: 22, delay: 2.1, label: "Skills", href: "#skills" },
     {
-      x: 1059,
-      y: 664,
-      size: 21,
-      delay: 2.8,
-      label: "Contact",
-      href: "#contact",
+      x: 352,
+      y: 616,
+      size: 22,
+      delay: 2.1,
+      label: workLabel ? "Gallery" : "Skills",
+      href: workLabel ? "#gallery" : "#skills",
     },
   ];
 
   return (
-    <svg className={classNames("hero-stars", className)} viewBox="0 0 1440 900">
-      {stars.map((star) => (
-        <g
-          key={`${star.x}-${star.y}`}
-          transform={`translate(${star.x} ${star.y})`}
-        >
-          <a
-            className="hero-star-link"
-            href={star.href}
-            aria-label={`Go to ${star.label}`}
+    <>
+      <svg
+        className={classNames("hero-stars", className)}
+        viewBox="0 0 1440 900"
+      >
+        {stars.map((star) => (
+          <g
+            key={`${star.x}-${star.y}`}
+            transform={`translate(${star.x} ${star.y})`}
           >
-            <title>Go to {star.label}</title>
-            <rect
-              className="hero-star-hit-area"
-              x={-star.size * 2}
-              y={-star.size * 2}
-              width={star.size * 4}
-              height={star.size * 4}
-            />
-            <motion.g
-              className="hero-star-mark"
-              animate={reduceMotion ? undefined : { scale: [1, 1.32, 1] }}
-              transition={{
-                duration: 3.2,
-                delay: star.delay,
-                repeat: Infinity,
-                ease: "easeInOut",
-              }}
+            <a
+              className="hero-star-link"
+              href={star.href}
+              aria-label={`Go to ${star.label}`}
             >
-              <path
-                d={`M0 ${-star.size} ${star.size} 0 0 ${star.size} ${-star.size} 0Z`}
-                fill="none"
+              <title>Go to {star.label}</title>
+              <rect
+                className="hero-star-hit-area"
+                x={-star.size * 2}
+                y={-star.size * 2}
+                width={star.size * 4}
+                height={star.size * 4}
               />
-              <path
-                d={`M0 ${-star.size * 0.45} ${star.size * 0.45} 0 0 ${star.size * 0.45} ${-star.size * 0.45} 0Z`}
-                fill="currentColor"
-              />
-              <circle r={star.size * 0.14} fill="currentColor" stroke="none" />
-            </motion.g>
-            <text
-              className="hero-star-label"
-              y={star.size * 2.3}
-              textAnchor="middle"
+              <motion.g
+                className="hero-star-mark"
+                animate={reduceMotion ? undefined : { scale: [1, 1.32, 1] }}
+                transition={{
+                  duration: 3.2,
+                  delay: star.delay,
+                  repeat: Infinity,
+                  ease: "easeInOut",
+                }}
+              >
+                <path
+                  d={`M0 ${-star.size} ${star.size} 0 0 ${star.size} ${-star.size} 0Z`}
+                  fill="none"
+                />
+                <path
+                  d={`M0 ${-star.size * 0.45} ${star.size * 0.45} 0 0 ${star.size * 0.45} ${-star.size * 0.45} 0Z`}
+                  fill="currentColor"
+                />
+                <circle
+                  r={star.size * 0.14}
+                  fill="currentColor"
+                  stroke="none"
+                />
+              </motion.g>
+              <text
+                className="hero-star-label"
+                y={star.size * 2.3}
+                textAnchor="middle"
+              >
+                {star.label}
+              </text>
+            </a>
+          </g>
+        ))}
+      </svg>
+      {workLabel && (
+        <div className="mobile-hero-stars">
+          {stars.map((star) => (
+            <a
+              className="hero-star-link mobile-hero-star"
+              key={star.href}
+              href={star.href}
+              aria-label={`Go to ${star.label}`}
             >
-              {star.label}
-            </text>
-          </a>
-        </g>
-      ))}
-    </svg>
+              <motion.svg
+                className="hero-star-mark"
+                viewBox="-42 -42 84 84"
+                aria-hidden="true"
+                animate={reduceMotion ? undefined : { scale: [1, 1.2, 1] }}
+                transition={{
+                  duration: 3.2,
+                  delay: star.delay,
+                  repeat: Infinity,
+                  ease: "easeInOut",
+                }}
+              >
+                <path
+                  d="M0 -30 30 0 0 30 -30 0Z"
+                  fill="none"
+                  stroke="currentColor"
+                />
+                <path d="M0 -14 14 0 0 14 -14 0Z" fill="currentColor" />
+              </motion.svg>
+              <span>{star.label}</span>
+            </a>
+          ))}
+        </div>
+      )}
+    </>
   );
 }
 
@@ -307,17 +304,21 @@ function CoordinatesDecor({ className }: Pick<OceanDecorProps, "className">) {
   );
 }
 
-export default function OceanDecor({ variant, className }: OceanDecorProps) {
+export default function OceanDecor({
+  variant,
+  className,
+  workLabel,
+}: OceanDecorProps) {
   if (variant === "wave") return <WaveDecor className={className} />;
   if (variant === "compass") return <CompassDecor className={className} />;
   if (variant === "compass-ribbon")
     return <CompassRibbonDecor className={className} />;
   if (variant === "coordinates")
     return <CoordinatesDecor className={className} />;
-  if (variant === "current") return <CurrentDecor className={className} />;
   if (variant === "hero-map") return <HeroMapDecor className={className} />;
-  if (variant === "hero-stars") return <HeroStarsDecor className={className} />;
+  if (variant === "hero-stars")
+    return <HeroStarsDecor className={className} workLabel={workLabel} />;
   if (variant === "project-stars")
     return <ProjectStarsDecor className={className} />;
-  return <RibbonDecor className={className} />;
+  return null;
 }
