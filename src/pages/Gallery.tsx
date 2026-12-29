@@ -38,7 +38,6 @@ export default function Gallery() {
               >
                 <img src={photo.imageSrc} alt={photo.alt} loading="lazy" />
               </button>
-              <figcaption>{photo.caption}</figcaption>
             </figure>
           ))}
         </div>
@@ -69,7 +68,6 @@ export default function Gallery() {
               ×
             </button>
             <img src={selected.imageSrc} alt={selected.alt} />
-            <p>{selected.caption}</p>
           </div>
         </dialog>
       )}

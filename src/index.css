@@ -2987,12 +2987,12 @@ html {
   font-size: 1.5rem;
 }
 .personal-gallery {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 2.5rem 1.2rem;
+  columns: 3;
+  column-gap: 1.2rem;
 }
 .personal-gallery figure {
-  margin: 0;
+  break-inside: avoid;
+  margin: 0 0 2.5rem;
 }
 .personal-gallery button {
   display: block;
@@ -3004,8 +3004,7 @@ html {
 }
 .personal-gallery img {
   width: 100%;
-  aspect-ratio: 4 / 5;
-  object-fit: cover;
+  height: auto;
   display: block;
 }
 .personal-gallery figcaption {
@@ -3021,6 +3020,7 @@ html {
   color: var(--text);
   background: var(--surface);
   border: 1px solid var(--line);
+  margin: auto;
 }
 .gallery-dialog::backdrop {
   background: rgba(1, 9, 21, 0.8);
@@ -3084,12 +3084,17 @@ html {
 }
 @media (max-width: 800px) {
   .personal-gallery {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 1.5rem 0.75rem;
+    columns: 2;
+    column-gap: 0.75rem;
   }
   .blog-list article {
     grid-template-columns: 1fr;
     gap: 0.75rem;
+  }
+}
+@media (max-width: 480px) {
+  .personal-gallery {
+    columns: 1;
   }
 }
 @media (max-width: 800px) {
